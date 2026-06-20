@@ -1,0 +1,181 @@
+<html>
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-image: url('https://mandatedmemoranda.com/wp-content/uploads/2013/11/clouds-3_5.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        #liveClock {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: clamp(28px, 10vw, 48px);
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0px 4px 12px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            text-align: center;
+        }
+        #liveDate {
+            font-size: 16px;
+            color: #ffffff;
+            text-shadow: 0px 2px 8px rgba(0,0,0,0.5);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .bannerBtn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
+            padding: 15px 25px;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+            width: 130px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bannerBtn:hover {
+            transform: scale(1.06);
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.4);
+        }
+        .bannerBtn p {
+            color: #ffffff;
+            margin: 0;
+        }
+        .bannerBtn img {
+            width: 50px;
+            height: 50px;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .discordBtn { background-color: #5865F2; }
+        .snapchatBtn { background-color: #FFFC00; }
+        .snapchatBtn p { color: #000000; }
+        .youtubeBtn { background-color: #FF0000; }
+        .instagramBtn { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .tiktokBtn { background-color: #010101; }
+    </style>
+</head>
+<body>
+
+    <div id="content">
+
+        <div id="liveClock">--:--:--</div>
+        <div id="liveDate">Loading date...</div>
+
+        <div class="button-row">
+
+            <button class="bannerBtn discordBtn" onclick="window.location.href='https://discord.com';">
+                <img id="discordImg" src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" alt="Discord">
+                <p>DISCORD</p>
+            </button>
+
+            <button class="bannerBtn snapchatBtn" onclick="window.location.href='https://www.snapchat.com';">
+                <img id="snapchatImg" src="https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg" alt="Snapchat">
+                <p>SNAPCHAT</p>
+            </button>
+
+            <button class="bannerBtn youtubeBtn" onclick="window.location.href='https://youtube.com';">
+                <img id="youtubeImg" src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+                <p>YOUTUBE</p>
+            </button>
+
+            <button class="bannerBtn instagramBtn" onclick="window.location.href='https://www.instagram.com';">
+                <img id="instagramImg" src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+                <p>INSTAGRAM</p>
+            </button>
+
+            <button class="bannerBtn tiktokBtn" onclick="window.location.href='https://www.tiktok.com';">
+                <img id="tiktokImg" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+                <p>TIKTOK</p>
+            </button>
+
+        </div>
+
+    </div>
+
+  <script>
+    // ----- LIVE CLOCK -----
+    function updateClock() {
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById('liveClock').textContent = `${hours}:${minutes}:${seconds}`;
+
+      const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('liveDate').textContent = now.toLocaleDateString(undefined, dateOptions);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ----- ICON ROTATION -----
+    const discordImages = [
+      "https://cdn-icons-png.flaticon.com/512/2111/2111370.png",
+      "https://cdn-icons-png.flaticon.com/512/5968/5968756.png"
+    ];
+
+    const youtubeImages = [
+      "https://cdn-icons-png.flaticon.com/512/1384/1384060.png",
+      "https://cdn-icons-png.flaticon.com/512/1384/1384028.png"
+    ];
+
+    let discordIndex = 0;
+    let youtubeIndex = 0;
+
+    function rotateIcon(imgId, images, index) {
+      const img = document.getElementById(imgId);
+      img.style.opacity = 0;
+
+      setTimeout(() => {
+        img.src = images[index];
+        img.style.opacity = 1;
+      }, 400);
+    }
+
+    setInterval(() => {
+      discordIndex = (discordIndex + 1) % discordImages.length;
+      rotateIcon("discordImg", discordImages, discordIndex);
+    }, 2500);
+
+    setInterval(() => {
+      youtubeIndex = (youtubeIndex + 1) % youtubeImages.length;
+      rotateIcon("youtubeImg", youtubeImages, youtubeIndex);
+    }, 3000);
+  </script>
+
+</body>
+</html>
